@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
+import AppShell from "@/components/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QR & Barcode Generator",
-  description: "Generate QR codes (text, website, WiFi) and barcodes (Code 128, EAN, UPC and more).",
+  title: { default: "Tool Utils", template: "%s · Tool Utils" },
+  description:
+    "Browser tools for library work and thesis research: QR codes, barcodes, PDF page organizer, e-signature, ANOVA and feed formulation calculators. Nothing is uploaded.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
-      <footer className="container">
-        <p className="credit muted">
-          Made with ❤️ by <a href="https://github.com/140053" target="_blank" rel="noopener noreferrer">  k.b.r</a>          
-        </p>
-      </footer>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }
