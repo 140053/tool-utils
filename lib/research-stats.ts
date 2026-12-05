@@ -1,6 +1,6 @@
 // Pure helpers for the Research Tools page (CRD one-way ANOVA, F tables, recovery, cost, etc.)
 
-function lgamma(x: number): number {
+export function lgamma(x: number): number {
   const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
   let y = x;
   let tmp = x + 5.5;
@@ -35,7 +35,7 @@ function betacf(a: number, b: number, x: number): number {
   return h;
 }
 
-function ibeta(x: number, a: number, b: number): number {
+export function ibeta(x: number, a: number, b: number): number {
   if (x <= 0) return 0;
   if (x >= 1) return 1;
   const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
